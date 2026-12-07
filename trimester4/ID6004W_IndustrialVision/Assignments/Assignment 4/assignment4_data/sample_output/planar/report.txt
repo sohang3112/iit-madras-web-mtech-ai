@@ -1,0 +1,32 @@
+2 images at 640x480
+K (image 1) =
+[[532.83   0.   342.49]
+ [  0.   532.95 233.86]
+ [  0.     0.     1.  ]]
+
+synthetic checks (exact data): eight-point |F - F_true| = 1.1e-16 on all points, 4.1e-16 on a sample of eight; chirality counts [40, 0, 0, 0], |R - R_true| = 2.1e-15, |t - t_true| = 4.9e-15; triangulation |X - X_true| = 2.5e-14
+  image 1: 1570 SIFT keypoints
+  image 2: 1272 SIFT keypoints
+  pair 1-2: 400 matches after the ratio and mutual tests
+
+(b) RANSAC on F: 340/400 inliers (85.0%) after 100 iterations; RMS Sampson distance on inliers 0.148 px
+(b) singular values of F (||F|| = 1): [7.3690e-01 6.7601e-01 7.9129e-19]
+(b) epipoles: e = (483, 2) in image 1, e' = (484, 1) in image 2 (images are 640x480)
+(b) normalised    eight-point on the inliers: RMS Sampson 0.148 px, sigma1/sigma8 of A = 1.14e+02, sigma8/sigma9 = 2.06e+01
+(b) un-normalised eight-point on the inliers: RMS Sampson 0.730 px, sigma1/sigma8 of A = 1.19e+06, sigma8/sigma9 = 1.23e+00
+(b) tolerance 0.5 px: 335 inliers
+(b) tolerance 1.0 px: 336 inliers
+(b) tolerance 3.0 px: 357 inliers
+(b) cv2.findFundamentalMat: 332 inliers, RMS Sampson on OUR inliers 1.163 px, inlier sets agree on 94.2% (intersection over union)
+(b) a single homography explains 95.9% of the F inliers at 3 px
+
+(c) singular values of K2^T F K1 before the correction, divided by the largest: [1.0000e+00 9.9750e-01 1.3831e-16]
+(c) RMS Sampson distance of the F implied by the corrected E, on the F inliers: 0.353 px
+(c) points in front of both cameras for the four candidates (Ra,+u3), (Ra,-u3), (Rb,+u3), (Rb,-u3): [0, 0, 331, 9]
+(c) chosen pose: rotation of 0.14 deg, t = [-0.237   0.3887 -0.8904]
+(c) cv2.recoverPose on the same E: 8 points in front; rotation differs from ours by 0.000 deg, translation direction by 0.000 deg
+
+(d) triangulated 340 points: 331 in front of both, 11 with ray angle > 1.0 deg, 8 kept after all three tests
+(d) RMS reprojection error of the kept points: view 1 0.254 px, view 2 0.394 px; ray angle median 2.22 deg, 10th percentile 1.18 deg
+(d) median depth 19.28 baseline units (baseline ||C2 - C1|| = 1)
+done in 0.5 s, outputs in assignment4_data/sample_output/planar/

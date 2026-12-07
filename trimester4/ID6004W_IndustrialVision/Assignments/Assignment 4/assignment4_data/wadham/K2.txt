@@ -1,0 +1,5 @@
+# width 1024 height 768
+# intrinsics of 002.jpg, from the RQ decomposition of 002.P (skew set to 0)
+1143.8004 0.0000 524.0141
+0.0000 1135.9536 391.2370
+0.0000 0.0000 1.0000

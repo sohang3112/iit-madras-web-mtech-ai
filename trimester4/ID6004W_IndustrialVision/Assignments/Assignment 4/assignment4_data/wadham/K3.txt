@@ -1,0 +1,5 @@
+# width 1024 height 768
+# intrinsics of 003.jpg, from the RQ decomposition of 003.P (skew set to 0)
+1148.8752 0.0000 520.2396
+0.0000 1144.3619 395.9113
+0.0000 0.0000 1.0000

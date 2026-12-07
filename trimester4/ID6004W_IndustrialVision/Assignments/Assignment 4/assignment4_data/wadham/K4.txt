@@ -1,0 +1,5 @@
+# width 1024 height 768
+# intrinsics of 004.jpg, from the RQ decomposition of 004.P (skew set to 0)
+1150.2087 0.0000 546.6898
+0.0000 1131.4558 393.3584
+0.0000 0.0000 1.0000

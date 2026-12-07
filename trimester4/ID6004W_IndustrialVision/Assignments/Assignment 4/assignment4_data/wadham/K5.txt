@@ -1,0 +1,5 @@
+# width 1024 height 768
+# intrinsics of 005.jpg, from the RQ decomposition of 005.P (skew set to 0)
+1151.1523 0.0000 560.7783
+0.0000 1126.2453 396.1093
+0.0000 0.0000 1.0000

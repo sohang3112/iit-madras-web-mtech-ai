@@ -142,4 +142,104 @@ Difference of Gaussians (this slide doesn't have formulae in Prof slides - so ha
 
 ![Difference of Gaussians](images/difference_of_gaussian.png)
 
+## Lecture 10 - Camera Model
+
+image = 3d projection of world into plane
+forward: 3d world point -> 2d pixel
+inverse: 2d pixel -> ray
+params: intrinsic (camera internals eg. focal length), extrinsic (pos of camerain world)
+
+Pinhole camera (TODO: what?): by triangle similarity, scene point (Xc,Yc,Zc) is imaged to (x,y) with focal length f (in pixels - distance of image plane from optical centre):
+(x,y) / f =(Xc,Yc) / Zc
+Div by Zc is nonlinear, causes parallel lines to meet
+
+In homogeneous coords, assuming optical axis passes through centre of image:
+<x,y,z> = K [ I | 0 ] <Xc,Yc,Zc,1> = <fXc,fYc,Zc>
+K = diag(f,f,1)
+
+Corrected Intrinsic Matrix (5 unknowns - upper triangular + non zero diagonal => invertible; fixed for camera, det by calibration)
+K = [[f s px] [0 a*f py] [0 0 1]]
+Principal point= meeting pt of image and optical axis
+f sets zoom
+px,py = Offset of principal point from centre
+a (alpha) = pixel density , stretch in y
+s = skew/sheer (camera axes not exactly orthogonal) - near 0 for real cameras
+
+f = w / 2 tan(theta) 
+w = sensor width
+theta = angle of camera
+
+Eg. (translate then rotate, equiv to rotate then translate): Xc = R(Xw - C) ; matrix eq (homogeneous form, 4x4 matrix): 
+Xc_hat = [[R -RC] [0 1]] Xw_hat
+[R -RC] dof: R (3) + C (3) = 6 extrinsic params dof
+
+<x,y,z> = K [ I | 0 ] [[R -RC] [0 1]] Xw_hat = K [R -RC] Xw_hat
+Projection matrix P = K [R | t]  (3x4 matrix)
+t = -RC
+P dof: intrinsic K (5) + extrinsic (6) = 11
+(P has 12 entries but only defined upto scale, ie P and lambda P have same effect. So 12-1 dof)
+
+In forward model, only last step nonlinear: (x/z, y/z)
+P (3d pt -> image) vs homography (image -> image)
+
+rotation conditions: 
+R^T R = I -- 9 vars - 6 eqs = 3 dof
+det R = 1 -- filters out reflection: det R = -1 (also allowed by R^T R = I)
+So pose [R | t] has 12 entries but 6 dof
+
+### 4 Ways to write rotation
+
+1. Rotation matrix $R$ already covered above - 9 entries, 3 constraints, composes with matrix product, no singularities
+
+2. Euler angles $\alpha, \beta, \gamma$ - 3 entries, 0 constraints, awkward composition, singularity is **gimbal product** (eg. when $\beta$ is 90 degree, $\gamma$ axis swings onto $\alpha$ axis so both are acting on same axis!)
+
+3. Axis and angle $\mathbf{\omega} = \theta \mathbf{\hat{\eta}}$ - 3 entries, 0 constraints, awkward composition, singularities at $\theta = 0$ and $\theta = \pi$
+   * *Euler's Rotation Theorem*: Rotation about a fixed origin = Rotation about an axis $\hat{\eta}$ by an angle $\theta$
+   * **Rodrigue's Formula**: Converts to Rotation Matrix $R$ using skew symmetrix matrix of vector (ie matrix that has same effect as cross product with original vector):
+ 
+$$
+[\hat{\eta}]_x v = \hat{\eta} \times v \\
+[\hat{\eta}]_x = \begin{pmatrix}
+0 & -n_3 & n_2 \\
+n_3 & 0 & -n_1 \\
+-n_2 & n_1 & 0
+\end{pmatrix} \\
+R = I + \sin(\theta) [\hat{\eta}]_x + (1 - \cos(\theta)) [\hat{\eta}]_x^2 \\
+\theta = \arccos(\frac{\mathrm{tr}{R - 1}}{2}) , \quad [\hat{\eta}]_x = \frac{R - R^T}{2 \sin(\theta)}
+$$
+
+4. Unit Quaternions: 4 entries, 1 constraint, composes with quaternion product, no singularities but **double cover** ($q$ and $-q$ have same effect)
+$$ q = (\cos(\frac{\theta}{2}), \sin(\frac{\theta}{2}) \hat{\eta}), \quad |q| = 1 $$
+    * After every rotation, we must re-normalize it to ensure norm remains 1.
+
+None of the rotation methods is at once minimal, unconstrained and free of singularities.
+
+
+## Lecture 11 - Estimating homography
+
+Forward x' = P X, P = K [R | t] -- result depends on depth, leading to parallax (near things shift more than far things)
+Parallax avoided in 2 situations:
+• camera rotated about its own centre, so t=0 => H = K R K^-1 matrix relates 2 views of same point (any)
+• scene is a plane n^T X = d, camera can translate => H = K (R + 1/d t n^T) K^-1
+
+For correspondance (xs,ys) - (xt,yt), Exists \ != 0 such that \ [xs,ys,1] = H [xt,yt,1]
+h = flattened H (3x3) (9 elems, 8 dof so 4 correspondances suffice):
+
+Solve (this also gives \ from org eq ; NOTE: actual matrix has many more eq rows - 2 each for each correspondence)
+[-xs -ys -1 0 0 0 xs*xt xs*yt xt
+0 0 0 -xs -ys -1 xs*yt ys*yt yt] h = 0
+=> A h = 0 (A is full matrix: 8x9 - 2 rows each from 4 correspondences)
+
+DIRECT LINEAR TRANSFORM = above: cross-multiplying, stacking and extracting null space
+
+These correspondences come from running SIFT on 2 images and taking matched points
+
+Problem: matches are noisy (eg. differ by one pixel), have outliers. Least squares solves noisy but not outliers.
+Solution: RANSAC (m correspondences)
+• Min sample of 4 random correspondences - solve A h = 0
+• Transform rest pts: H (x,y,1) , then normalize new pt by 3rd coord 
+
+TODO
+
+ 
 

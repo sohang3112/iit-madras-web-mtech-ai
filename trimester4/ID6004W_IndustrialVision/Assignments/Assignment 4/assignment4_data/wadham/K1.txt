@@ -1,0 +1,5 @@
+# width 1024 height 768
+# intrinsics of 001.jpg, from the RQ decomposition of 001.P (skew set to 0)
+1150.8560 0.0000 534.6473
+0.0000 1138.1827 388.7884
+0.0000 0.0000 1.0000

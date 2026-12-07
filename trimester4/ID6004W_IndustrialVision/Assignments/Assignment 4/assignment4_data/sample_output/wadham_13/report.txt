@@ -1,0 +1,33 @@
+2 images at 1000x750
+K (image 1) =
+[[1123.88    0.    522.12]
+ [   0.   1111.51  379.68]
+ [   0.      0.      1.  ]]
+
+synthetic checks (exact data): eight-point |F - F_true| = 1.1e-16 on all points, 4.1e-16 on a sample of eight; chirality counts [40, 0, 0, 0], |R - R_true| = 2.1e-15, |t - t_true| = 4.9e-15; triangulation |X - X_true| = 2.5e-14
+  image 1: 5402 SIFT keypoints
+  image 2: 5389 SIFT keypoints
+  pair 1-2: 929 matches after the ratio and mutual tests
+
+(b) RANSAC on F: 734/929 inliers (79.0%) after 139 iterations; RMS Sampson distance on inliers 0.384 px
+(b) singular values of F (||F|| = 1): [1.0000e+00 2.8486e-05 2.6866e-20]
+(b) epipoles: e = (13169, 1162) in image 1, e' = (-2843, 442) in image 2 (images are 1000x750)
+(b) normalised    eight-point on the inliers: RMS Sampson 0.378 px, sigma1/sigma8 of A = 5.82e+01, sigma8/sigma9 = 3.17e+01
+(b) un-normalised eight-point on the inliers: RMS Sampson 1.005 px, sigma1/sigma8 of A = 7.26e+04, sigma8/sigma9 = 2.72e+03
+(b) tolerance 0.5 px: 589 inliers
+(b) tolerance 1.0 px: 738 inliers
+(b) tolerance 3.0 px: 786 inliers
+(b) cv2.findFundamentalMat: 617 inliers, RMS Sampson on OUR inliers 0.554 px, inlier sets agree on 80.6% (intersection over union)
+(b) a single homography explains 55.7% of the F inliers at 3 px
+
+(c) singular values of K2^T F K1 before the correction, divided by the largest: [1.0000e+00 9.9561e-01 3.8972e-18]
+(c) RMS Sampson distance of the F implied by the corrected E, on the F inliers: 0.556 px
+(c) points in front of both cameras for the four candidates (Ra,+u3), (Ra,-u3), (Rb,+u3), (Rb,-u3): [734, 0, 0, 0]
+(c) chosen pose: rotation of 24.06 deg, t = [-0.9481  0.0158  0.3175]
+(c) cv2.recoverPose on the same E: 734 points in front; rotation differs from ours by 0.000 deg, translation direction by 0.000 deg
+(c) against the ground truth: rotation error 0.166 deg, translation direction error 0.552 deg
+
+(d) triangulated 734 points: 734 in front of both, 734 with ray angle > 1.0 deg, 734 kept after all three tests
+(d) RMS reprojection error of the kept points: view 1 0.408 px, view 2 0.385 px; ray angle median 20.75 deg, 10th percentile 18.86 deg
+(d) median depth 2.39 baseline units (baseline ||C2 - C1|| = 1)
+done in 0.7 s, outputs in assignment4_data/sample_output/wadham_13/

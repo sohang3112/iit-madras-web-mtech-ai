@@ -1,0 +1,9 @@
+(a) 13/13 views with the board found, images 640x480
+(a) K =
+[[532.83   0.   342.49]
+ [  0.   532.95 233.86]
+ [  0.     0.     1.  ]]
+(a) distortion (k1, k2, p1, p2, k3) = [-2.8088e-01  2.5179e-02  1.2165e-03 -1.3552e-04  1.6343e-01]
+(a) RMS reprojection error 0.195 px; per view: 0.19, 0.17, 0.21, 0.20, 0.21, 0.18, 0.20, 0.26, 0.20, 0.16, 0.20, 0.19, 0.17
+(a) horizontal field of view 62.0 deg, aspect fy/fx = 1.0002, principal point offset from centre (22.5, -6.1) px
+wrote out_calib/K.txt and out_calib/dist.txt
