@@ -6,6 +6,8 @@ Course Syllabus is 50-60% classical Computer Vision, and rest is modern Vision u
 
 **All Demos shared by Professor**: https://id6004w-demos.pages.dev/
 
+**IMPORTANT**: Need to go through lecture videos esp at end after segmentation -- the content which is NOT present in lecture slides.
+
 ## Lecture 0: Intro
 
 Computer Vision:
@@ -241,5 +243,79 @@ Solution: RANSAC (m correspondences)
 
 TODO
 
- 
+--------------
 
+## Lecture (latest) - 16.12.2026 -- Self-Supervised AI and Surgical Applications
+
+Surgical Black-Box Paradox -- Surgical OR is high-stakes, data-rich yet siloed socio-technical environment.
+Surgical Death is a leading cause of death.
+
+Applications:
+- Hand Hygeine Classification (make sure doctors & nursing entering OR have washed hands) [Haque 2017]:
+![Hand Hygeine Classification](images/hand_hygeine_classification.png)
+- Patient Monitoring in ICU (labelling - eg. patient sitting in chair, caregiver; and in-bed activity) [Reiter 2016]:
+![Patient Monitoring in ICU](images/patient_monitoring_icu.png)
+- Cognitive Load Assessment [Dias 2019, Soenes 2021]:
+![Cognitive Load Assessment](images/cognitive_load_assessment.png)
+- Surgical Workflow Recognition (what stage of surgery is going on right now & its details) [Sharghi 2020] :
+![Surgical Workflow Recognition](images/surgical_workflow_recognition.png)
+- Radiation Risk Monitoring (eg. during X Ray) [Loy 2016]:
+![Radiation Risk Monitoring](images/radiation_risk_monitoring.png)
+- Holistic OR Modelling [Orsoy 2022, 2023, 2024]:
+![Holistic OR Modelling](images/holistic_or_modelling.png)
+
+Human-Centric Vision (Localization, Pose Estimation, Visual-Attention / Gaze-Following):
+![Human-Centric Vision](images/human_centric_vision.png)
+
+Human Pose Estimation (eg. $N \times 17 \times 3$ shaped model output, where N is no. of people, 17 is no. of body points tracked, 3 is coordinate (x, y, c)):
+![Human Pose Estimation](images/human_pose_estimation.png)
+
+Heatmaps detection for Human Pose Estimation (Top-Down vs Bottom-Up):
+![Heatmaps detection for Human Pose Estimation](images/heatmap_human_pose_estimation.png)
+
+![alt text](images/surgical_pose_estimations.png)
+
+![OR Challenges](images/or_challenges.png)
+
+OR Challenges for accurate human pose estimation:
+- Visual Domain Shift - eg. Lighting (variety of conditions we have to detect in) ; one way to deal is to use Transformers.
+- Manual Supervision
+- Privacy
+
+![Internal vs External Datasets](images/internal_vs_external_datasets.png)
+
+MVOR data - 2D/3D human pose estimation - first public dataset capture of real clinical interactions:
+![MVOR](images/mvor_dataset.png)
+
+Visual Domain Adaptation - model adapt itself to another unlabeled target domain, using self-supervised predictions on target domain (OR)
+![Visual Domain Adaptation](visual_domain_adaptation.png)
+
+Teacher-Student Self-Supervision (multi-stage teacher model is HRNet) (in 3rd image we are able to directly adapt from color image to depth image):
+![Teacher-Student Self-Supervision](images/teacher_student_self_supervision.png)
+
+![alt text](images/output_teacher_student_self_supervision.png)
+
+![alt text](images/adapted_teacher_student_self_supervision.png)
+
+**Depth Image** above is simply instead of color it stores (x,y,c) coords where c is distance/depth
+
+Teacher-Student Drawbacks:
+- Needs 2-stage process and a strong teacher model
+- Pseudo-labels are fixed after stage one, so student can't improve on them.
+
+So instead a model can become its own teacher for training:
+![alt text](images/self_teaching_model.png)
+
+AdaptOR: iterative online self-supervision (needed to constrain model, as in previous there's nothing preventing model from generating wrong pseudo-label and then training on it):
+![AdaptiveOR](images/adaptive_or.png)
+
+We need to re-normalize coordinates (correct image angles):
+![alt text](images/renormalize_coords.png)
+  
+Joint Person Pose Estimation and Instance Segmentation:
+![alt text](images/joint_person_pose_estimatino_instance_segmentation.png)
+
+Although great progress has been made in 2D estimation, **3D human pose estimation is still a hard problem** .
+Obtaining accurate 3D pose ground truth requires specialized setup.
+
+TODO
